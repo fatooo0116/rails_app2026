@@ -1,0 +1,39 @@
+<%# 由於是巢狀資源，表單路徑需要包含父級 @believer %>
+<%= form_with(model: [@believer, consumption_record]) do |form| %>
+  
+  <% if consumption_record.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(consumption_record.errors.count, "個錯誤") %> 導致此記錄無法儲存:</h2>
+      <ul>
+        <% consumption_record.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :item_name, "項目名稱" %>
+    <%= form.text_field :item_name %>
+  </div>
+  
+  <div>
+    <%= form.label :amount, "金額 (整數)" %>
+    <%# 假設您的 amount 是 integer %>
+    <%= form.number_field :amount %>
+  </div>
+  
+  <div>
+    <%= form.label :consumed_at, "消費時間" %>
+    <%= form.datetime_field :consumed_at, value: (consumption_record.consumed_at || Time.current) %>
+  </div>
+  
+  <div>
+    <%= form.label :notes, "備註" %>
+    <%= form.text_area :notes %>
+  </div>
+
+  <div>
+    <%= form.submit "儲存消費記錄" %>
+  </div>
+<% end %>

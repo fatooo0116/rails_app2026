@@ -1,0 +1,6 @@
+<h1>編輯 <%= @believer.name %> 的消費記錄</h1>
+
+<%= render 'form', consumption_record: @consumption_record %>
+
+<%= link_to '查看詳細', believer_consumption_record_path(@believer, @consumption_record) %> |
+<%= link_to '返回列表', believer_consumption_records_path(@believer) %>

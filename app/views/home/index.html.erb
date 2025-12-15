@@ -1,0 +1,29 @@
+
+
+<div class="  p-5 rounded-3">    
+          <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">歡迎來到 Rails 會員系統</h1>
+            <p class="col-md-8 fs-4">這是一個具有完整會員認證功能的 Rails 應用程式</p>
+            
+            <% if member_signed_in? %>
+              <div class="alert alert-info">
+                <p>您好, <%= current_member.email %>！</p>
+                <%= link_to "前往會員中心", members_dashboard_path, class: "btn btn-primary btn-lg" %>
+              </div>
+            <% else %>
+              <div class="mt-4">
+                <%= link_to "立即註冊", new_member_registration_path, class: "btn btn-primary btn-lg me-3" %>
+                <%= link_to "會員登入", new_member_session_path, class: "btn btn-outline-secondary btn-lg" %>
+              </div>
+            <% end %>
+          </div>
+</div>
+
+
+
+
+
+
+
+<br/>
+<br/>

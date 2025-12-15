@@ -1,0 +1,26 @@
+<%= form_with model: @temple do |f| %>
+  <div class="field mb-3">
+    <%= f.label :name %>
+    <%= f.text_field :name, class: "form-control" %>
+  </div>
+
+  <div class="field mb-3">
+    <%= f.label :address %>
+    <%= f.text_field :address, class: "form-control" %>
+  </div>
+
+  <div class="field mb-3">
+    <%= f.label :phone %>
+    <%= f.text_field :phone, class: "form-control" %>
+  </div>
+
+  <div class="field mb-3">
+    <%= f.label :man_dei, "Main Deity" %>
+    <%= f.text_field :man_dei, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= f.submit "Save", class: "btn btn-success" %>
+    <%= link_to "Cancel", temples_path, class: "btn btn-secondary ms-2" %>
+  </div>
+<% end %>

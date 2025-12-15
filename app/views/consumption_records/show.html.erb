@@ -1,0 +1,15 @@
+<h1>消費記錄詳細資料</h1>
+
+<p><strong>信徒:</strong> <%= link_to @believer.name, @believer %></p>
+<p><strong>項目名稱:</strong> <%= @consumption_record.item_name %></p>
+<p><strong>金額:</strong> <%= @consumption_record.amount %> NTD</p>
+<p><strong>消費時間:</strong> <%= l(@consumption_record.consumed_at, format: :long) %></p>
+<p><strong>建立時間:</strong> <%= l(@consumption_record.created_at, format: :long) %></p>
+
+<p><strong>備註:</strong></p>
+<blockquote style="border-left: 3px solid #ccc; padding-left: 10px;">
+  <%= simple_format @consumption_record.notes %>
+</blockquote>
+
+<%= link_to '編輯記錄', edit_believer_consumption_record_path(@believer, @consumption_record) %> |
+<%= link_to '返回所有記錄', believer_consumption_records_path(@believer) %>

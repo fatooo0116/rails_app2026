@@ -1,0 +1,31 @@
+<h1>職員列表</h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>所屬寺廟</th>
+      <th>姓名</th>
+      <th>職稱</th>
+      <th>組別</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @staff.each do |staff| %>
+      <tr>
+        <td><%= staff.temple&.name %></td>
+        <td><%= staff.name %></td>
+        <td><%= staff.role %></td>
+        <td><%= staff.group %></td>
+        <td><%= link_to '查看', staff %></td>
+        <td><%= link_to '編輯', edit_staff_path(staff) %></td>
+        <td><%= link_to '刪除', staff, data: { turbo_method: :delete, turbo_confirm: '確定要刪除嗎？' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to '新增職員', new_staff_path, class: "btn btn-primary" %>

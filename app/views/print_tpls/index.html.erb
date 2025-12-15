@@ -1,0 +1,32 @@
+<h1>列印模板管理</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>名稱</th>
+      <th>類型</th>
+      <th>描述</th>
+      <th>創建時間</th>
+      <th colspan="3">操作</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @print_tpls.each do |tpl| %>
+      <tr>
+        <td><%= tpl.name %></td>
+        <td><%= tpl.template_type %></td>
+        <td><%= tpl.description %></td>
+        <td><%= l(tpl.created_at, format: :short) %></td>
+        <td><%= link_to '詳細', tpl %></td>
+        <td><%= link_to '編輯', edit_print_tpl_path(tpl) %></td>
+        <td>
+          <%= link_to '刪除', tpl, 
+                      data: { turbo_method: :delete, turbo_confirm: '確定刪除這個模板嗎？' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to '新增列印模板', new_print_tpl_path %>

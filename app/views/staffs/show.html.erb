@@ -1,0 +1,17 @@
+<h1><%= @staff.name %></h1>
+
+<p>
+  <strong>所屬寺廟：</strong>
+  <%= @staff.temple&.name || "無" %>
+</p>
+
+<p><strong>職稱：</strong> <%= @staff.role %></p>
+<p><strong>組別：</strong> <%= @staff.group %></p>
+
+<hr>
+
+
+
+<%= link_to "編輯", edit_staff_path(@staff), class: "btn btn-warning" %>
+<%= link_to "回職員列表", staffs_path, class: "btn btn-secondary" %>
+<%= link_to "刪除", @staff, data: { turbo_method: :delete, turbo_confirm: "確定要刪除這位職員嗎？" }, class: "btn btn-danger" %>

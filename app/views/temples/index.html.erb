@@ -1,0 +1,31 @@
+
+
+<h1>All Temples</h1>
+
+<%= link_to "New Temple", new_temple_path, class: "btn btn-primary mb-3" %>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Address</th>
+      <th>Phone</th>
+      <th>Main Deity</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @temples.each do |temple| %>
+      <tr>
+        <td><%= link_to temple.name, temple %></td>
+        <td><%= temple.address %></td>
+        <td><%= temple.phone %></td>
+        <td><%= temple.man_dei %></td>
+        <td>
+          <%= link_to "Edit", edit_temple_path(temple) %> |
+          <%= link_to "Delete", temple, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

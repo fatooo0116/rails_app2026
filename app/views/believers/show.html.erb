@@ -1,0 +1,86 @@
+<h1>信徒詳細資料：<%= @believer.name %></h1>
+
+<hr>
+
+<h2>基本資訊與身份</h2>
+
+<p><strong>名稱:</strong> <%= @believer.name %></p>
+<p><strong>性別:</strong> <%= @believer.gender %></p>
+<p><strong>身分證字號:</strong> <%= @believer.id_number %></p>
+<p><strong>所屬寺廟:</strong> <%= @believer.temple.name if @believer.temple.present? %></p>
+
+<hr>
+
+<h2>生日與生肖</h2>
+
+<p><strong>國曆生日:</strong> <%= @believer.solar_birthday %></p>
+<p><strong>農曆生日:</strong> <%= @believer.lunar_birthday %></p>
+<p><strong>農曆生肖年:</strong> <%= @believer.lunar_birthday_year %></p>
+<p><strong>出生時辰:</strong> <%= @believer.birth_hour %> 時</p>
+<p><strong>生肖:</strong> <%= @believer.zodiac %></p>
+
+<hr>
+
+<h2>聯絡與地址</h2>
+
+<p><strong>電話 (住家):</strong> <%= @believer.phone %></p>
+<p><strong>手機:</strong> <%= @believer.mobile %></p>
+<p><strong>地址:</strong> <%= @believer.address %></p>
+
+<hr>
+
+<h2>戶籍資訊</h2>
+
+<p><strong>是否為戶主:</strong> 
+  <% if @believer.is_household_head? %>
+    <strong style="color: green;">是 (Household Head)</strong>
+  <% else %>
+    否
+  <% end %>
+</p>
+
+<% if @believer.is_household_head? %>
+  
+  <%# 顯示該戶成員列表 (戶主專用) %>
+  <h3>該戶家庭成員：</h3>
+  <% if @believer.family_members.any? %>
+    <ul>
+      <% @believer.family_members.each do |member| %>
+        <li>
+          <%= link_to member.name, member %> 
+          （與戶主關係: <%= member.relationship_type.name if member.relationship_type.present? %>）
+        </li>
+      <% end %>
+    </ul>
+    <p><strong>總人數 (含戶主):</strong> <%= @believer.family_members.count + 1 %> 人</p>
+  <% else %>
+    <p>目前無其他家庭成員。</p>
+  <% end %>
+
+<% else %>
+
+  <%# 顯示戶主和關係 (家庭成員專用) %>
+  <p><strong>所屬戶主:</strong> 
+    <% if @believer.head.present? %>
+      <%= link_to @believer.head.name, @believer.head %>
+    <% else %>
+      **[無戶主資料]**
+    <% end %>
+  </p>
+  
+  <p><strong>與戶主關係:</strong> 
+    <%= @believer.relationship_type.name if @believer.relationship_type.present? %>
+  </p>
+
+<% end %>
+
+<hr>
+
+<h2>備註</h2>
+
+<p><strong>備註:</strong> <%= @believer.notes %></p>
+
+<hr>
+<%= link_to '查看消費記錄', believer_consumption_records_path(@believer), class: "btn btn-info" %>
+<%= link_to '編輯此信徒資料', edit_believer_path(@believer), class: "btn btn-primary" %> |
+<%= link_to '返回信徒列表', believers_path, class: "btn btn-secondary" %>

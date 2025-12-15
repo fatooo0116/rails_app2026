@@ -1,0 +1,34 @@
+<h1>模板詳細資料：<%= @print_tpl.name %></h1>
+
+<p><strong>名稱:</strong> <%= @print_tpl.name %></p>
+<p><strong>類型:</strong> <%= @print_tpl.template_type %></p>
+<p><strong>描述:</strong> <%= @print_tpl.description %></p>
+
+<hr>
+
+<h2>圖片與 JSON 設定</h2>
+
+<% if @print_tpl.image_url.present? %>
+  <p><strong>圖片網址:</strong> <%= link_to @print_tpl.image_url, @print_tpl.image_url, target: '_blank' %></p>
+  <p><strong>圖片預覽:</strong> </p>
+<% else %>
+  <p><strong>圖片網址:</strong> (無)</p>
+<% end %>
+
+<h3>動態欄位設定 (fields_config)</h3>
+<pre style="background-color: #f4f4f4; padding: 10px; border: 1px solid #ccc; white-space: pre-wrap;">
+  <%# 顯示格式化後的 JSON %>
+  <%= JSON.pretty_generate(@print_tpl.fields_config || {}) %>
+</pre>
+
+<hr>
+
+<h2>模板內容 (Content)</h2>
+<pre style="background-color: #e8e8e8; padding: 10px; border: 1px solid #aaa; white-space: pre-wrap; font-family: monospace;">
+  <%= @print_tpl.content %>
+</pre>
+
+<hr>
+
+<%= link_to '編輯模板', edit_print_tpl_path(@print_tpl) %> |
+<%= link_to '返回列表', print_tpls_path %>

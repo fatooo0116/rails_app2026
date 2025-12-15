@@ -1,0 +1,6 @@
+<h1>編輯列印模板：<%= @print_tpl.name %></h1>
+
+<%= render 'form', print_tpl: @print_tpl %>
+
+<%= link_to '查看詳細', print_tpl_path(@print_tpl) %> |
+<%= link_to '返回列表', print_tpls_path %>

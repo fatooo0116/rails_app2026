@@ -1,0 +1,17 @@
+<% if @temple.present? %>
+  <h1><%= @temple.name %></h1>
+
+  <p><strong>Address:</strong> <%= @temple.address %></p>
+  <p><strong>Phone:</strong> <%= @temple.phone %></p>
+  <p><strong>Main Deity:</strong> <%= @temple.man_dei %></p>
+
+  <hr>
+
+  <%= link_to "編輯", edit_temple_path(@temple), class: "btn btn-primary" %>
+  <%= link_to "回列表", temples_path, class: "btn btn-secondary" %>
+<% else %>
+  <div class="alert alert-danger">
+    找不到該寺廟資料
+  </div>
+  <%= link_to "回寺廟列表", temples_path %>
+<% end %>

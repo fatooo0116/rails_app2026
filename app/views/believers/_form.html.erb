@@ -1,0 +1,126 @@
+<%= form_with(model: believer, local: true) do |form| %>
+  <%# 錯誤訊息顯示 %>
+  <% if believer.errors.any? %>
+    <div style="color: red; padding: 10px; border: 1px solid red; margin-bottom: 15px;">
+      <h2><%= pluralize(believer.errors.count, "個錯誤") %> 導致資料無法儲存:</h2>
+      <ul>
+        <% believer.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <h2>基本資訊與身份</h2>
+  
+  <div>
+    <%= form.label :name, "姓名" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :gender, "性別" %>
+    <%= form.select :gender, ['男', '女'], { prompt: "請選擇性別" } %>
+  </div>
+  
+  <div>
+    <%= form.label :id_number, "身分證字號" %>
+    <%= form.text_field :id_number %>
+  </div>
+
+  <div>
+    <%= form.label :temple_id, "所屬寺廟" %>
+    <%# 假設您已在控制器中準備 @temples %>
+    <%= form.collection_select :temple_id, @temples, :id, :name, prompt: "請選擇寺廟" %>
+  </div>
+  
+  <hr>
+
+  <h2>生日資訊</h2>
+  
+  <div>
+    <%= form.label :solar_birthday, "國曆生日 (YYYY-MM-DD)" %>
+    <%= form.date_field :solar_birthday %>
+  </div>
+  
+  <div>
+    <%= form.label :lunar_birthday, "農曆生日 (YYYY-MM-DD)" %>
+    <%= form.date_field :lunar_birthday %>
+  </div>
+  
+  <div>
+    <%= form.label :lunar_birthday_year, "農曆生肖年 (數字)" %>
+    <%= form.number_field :lunar_birthday_year %>
+  </div>
+
+  <div>
+    <%= form.label :birth_hour, "出生時辰 (數字 0-23)" %>
+    <%= form.number_field :birth_hour %>
+  </div>
+  
+  <div>
+    <%= form.label :zodiac, "生肖" %>
+    <%= form.text_field :zodiac %>
+  </div>
+
+  <hr>
+
+  <h2>聯絡與地址</h2>
+  
+  <div>
+    <%= form.label :phone, "電話 (住家)" %>
+    <%= form.text_field :phone %>
+  </div>
+
+  <div>
+    <%= form.label :mobile, "手機" %>
+    <%= form.text_field :mobile %>
+  </div>
+
+  <div>
+    <%= form.label :address, "地址" %>
+    <%= form.text_field :address %>
+  </div>
+
+  <hr>
+
+  <h2>戶籍資訊 (關係關聯)</h2>
+  
+  <div>
+    <%# 戶主狀態：通常使用 checkbox %>
+    <%= form.label :is_household_head, "是否為戶主?" %>
+    <%= form.check_box :is_household_head %>
+  </div>
+  
+  <div class="household-fields">
+    <%# household_head_id 欄位：選擇戶主 (自我參考關聯) %>
+    <%= form.label :household_head_id, "選擇戶主" %>
+    <%= form.collection_select :household_head_id, @household_heads, :id, :name, 
+                               prompt: "請選擇該信徒的戶主", 
+                               disabled: believer.is_household_head? 
+    %>
+    <small>（此欄位對戶主本人無效，僅列出已標記為戶主 (is_household_head: true) 的信徒）</small>
+  </div>
+
+  <div class="household-fields">
+    <%# relationship_type_id 欄位：選擇關係類型 %>
+    <%= form.label :relationship_type_id, "與戶主關係" %>
+    <%= form.collection_select :relationship_type_id, @relationship_types, :id, :name, 
+                               prompt: "請選擇與戶主的關係",
+                               disabled: believer.is_household_head?
+    %>
+  </div>
+  
+  <hr>
+
+  <h2>備註</h2>
+
+  <div>
+    <%= form.label :notes, "備註" %>
+    <%= form.text_area :notes %>
+  </div>
+
+  <div>
+    <%= form.submit "儲存信徒資料" %>
+  </div>
+<% end %>

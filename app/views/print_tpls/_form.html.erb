@@ -1,0 +1,50 @@
+<%= form_with(model: print_tpl) do |form| %>
+  <% if print_tpl.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(print_tpl.errors.count, "個錯誤") %> 導致模板無法儲存:</h2>
+      <ul>
+        <% print_tpl.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "模板名稱" %>
+    <%= form.text_field :name %>
+  </div>
+  
+  <div>
+    <%= form.label :template_type, "模板類型 (例如: HTML, PDF)" %>
+    <%= form.text_field :template_type %>
+  </div>
+  
+  <div>
+    <%= form.label :image_url, "圖片網址 (Image URL)" %>
+    <%= form.text_field :image_url %>
+    <small>此為用於模板預覽或相關圖片的網址。</small>
+  </div>
+  
+  <div>
+    <%= form.label :description, "描述" %>
+    <%= form.text_field :description %>
+  </div>
+
+  <div>
+    <%= form.label :content, "模板內容 (HTML/Liquid/Text)" %>
+    <%= form.text_area :content, rows: 15 %>
+    <small>此為模板的實際程式碼或內容。</small>
+  </div>
+
+  <div>
+    <%= form.label :fields_config, "動態欄位設定 (JSON 格式)" %>
+    <%# 將 JSON 物件轉換為格式化的字串顯示在 textarea 中 %>
+    <%= form.text_area :fields_config, value: JSON.pretty_generate(print_tpl.fields_config || {}), rows: 10 %>
+    <small>用於儲存模板所需的動態數據結構，請輸入有效的 JSON 格式。</small>
+  </div>
+
+  <div>
+    <%= form.submit "儲存模板" %>
+  </div>
+<% end %>
